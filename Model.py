@@ -20,15 +20,6 @@ if __name__ == "__main__":
     print("poles:", poles.imag)
     print(f"final value: {y[-1]:.3f} (expect 1/Ks = 1)")
 
-    rl_poles = []
-    rl_num_gains = 1000
-    rl_kps = np.linspace(0, 1000, rl_num_gains)
-    rl_kis = np.linspace(0, 0.5, rl_num_gains)
-    rl_kfs = np.linspace(0, 10, rl_num_gains)
-    for i in range(rl_num_gains):
-        H = closed_loop(gamma1=1.0, omega0=1.5, Kp=0, Ki=rl_kis[i], Kf=0)
-        rl_poles.append(H.poles)
-
     plt.figure()
     plt.plot(t, y)
     plt.grid()
@@ -36,19 +27,6 @@ if __name__ == "__main__":
     plt.ylabel('Output')
     plt.title('Step Response')
 
-    plt.figure()
-
-    for i in range(len(rl_poles[0])):
-        reals = []
-        imags = []
-        for j in range(len(rl_poles)):
-            reals.append(rl_poles[j][i].real)
-            imags.append(rl_poles[j][i].imag)
-        plt.plot(reals, imags, marker='x')
-    plt.grid()
-    plt.xlabel('Real')
-    plt.ylabel('Imaginary')
-    plt.title('Root Locus')
     plt.show()
 
 
