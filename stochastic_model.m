@@ -92,7 +92,7 @@ for i = 1:length(delta_vals)
 end
 
 %% 5. Plot Results (Replicating Figure 5C Right)
-figure('Color', 'k', 'Position', [100, 100, 750, 520]);
+figure();
 hold on;
 
 % Plot Filtered P lower bound points
@@ -103,7 +103,7 @@ scatter(E_X_fP, CV_fP, 35, [0.65, 0.55, 0.78], 'filled', 'MarkerFaceAlpha', 0.6,
 scatter(E_X_sAIF, CV_sAIF, 45, eta_color, 'filled', 'DisplayName', 'sAIF Controller');
 
 % Plot Open Loop curve
-plot(E_X_grid, CV_open_loop, 'w-', 'LineWidth', 2.5, 'DisplayName', 'Open Loop (1/\surdE[X])');
+plot(E_X_grid, CV_open_loop, 'k-', 'LineWidth', 2.5, 'DisplayName', 'Open Loop (1/\surdE[X])');
 
 % Formatting & Colorbar
 colormap(turbo);
