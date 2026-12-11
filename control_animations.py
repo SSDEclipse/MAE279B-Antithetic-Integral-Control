@@ -126,30 +126,31 @@ ax.axvline(0, color='black', linewidth=0.8, linestyle='--')
 
 trail, = ax.plot([], [], '.', color='tab:blue', alpha=0.35, markersize=5, label='Trajectory')
 curr_poles, = ax.plot([], [], 'x', color='red', markersize=10, markeredgewidth=2, label='Current poles')
+target_pole, = ax.plot([], [], 'x', color='blue', markersize=10, markeredgewidth=2, label='Target pole (-a)')
 
-x_min = np.min(poles_all.real) - 0.5
+x_min = min(np.min(poles_all.real), -np.max(a_vals)) - 0.5
 x_max = max(np.max(poles_all.real) + 0.5, 0.5)
 y_lim = max(np.max(np.abs(poles_all.imag)) + 0.5, 1.0)
 
 ax.set_xlim(x_min, x_max)
 ax.set_ylim(-y_lim, y_lim)
 ax.set_aspect('equal', adjustable='box')
-ax.set_xlabel('Real Part (σ)')
-ax.set_ylabel('Imaginary Part (jω)')
 ax.grid(True, linestyle=':', alpha=0.7)
 ax.legend()
 
 
 def update_poles(frame):
+    a = a_vals[frame]
     p = poles_all[frame]
     p_hist = poles_all[:frame + 1]
 
     trail.set_data(p_hist.real.ravel(), p_hist.imag.ravel())
     curr_poles.set_data(p.real, p.imag)
-    ax.set_title(f'Closed-Loop Poles (a = {a_vals[frame]:.2f})')
-    return trail, curr_poles
+    target_pole.set_data([-a], [0])
+    ax.set_title(f'Closed-Loop Poles (a = {a:.2f})')
+    return trail, curr_poles, target_pole
 
 
 ani_poles = FuncAnimation(fig, update_poles, frames=len(a_vals), interval=300, blit=False)
-ani_poles.save('poles_sweep.gif', writer='pillow')  # Uncomment to export as GIF
+ani_poles.save('poles_sweep.gif', writer='pillow')
 plt.show()

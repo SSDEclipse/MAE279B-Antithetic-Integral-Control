@@ -34,7 +34,9 @@ for i in range(len(rl_poles[0])):
     for j in range(len(rl_poles)):
         reals.append(rl_poles[j][i].real)
         imags.append(rl_poles[j][i].imag)
-    plt.plot(reals, imags, marker='x')
+    sc = plt.scatter(reals, imags, c=rl_kis, cmap='viridis', marker='x', s=10,
+                     vmin=rl_kis.min(), vmax=rl_kis.max())
+plt.colorbar(sc, label='Ki')
 plt.grid()
 plt.xlabel('Real')
 plt.ylabel('Imaginary')
@@ -100,6 +102,7 @@ plt.axis('equal')
 plt.xlim(-3, 1)
 plt.ylim(-2, 2)
 plt.grid()
+plt.title('Nyquist Plot')
 plt.legend(['Nyquist path', 'Keepout circle'])
 
 sys_linear = signal.StateSpace(A, B, C, D)
